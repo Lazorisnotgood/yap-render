@@ -6,6 +6,7 @@ an `## Unreleased` heading; [releasing.md](docs/releasing.md) explains the rest.
 
 ## Unreleased
 
+- The sign library finds Hindi words written with either canonically equivalent Unicode form.
 - The signing speed you pick is remembered in this browser, in both the translator and the sign library.
 - Hindi number phrases such as "दो हजार", "दो सौ रुपये" and "तीन सौ पचास" now play the combined number instead of separate number signs; "पानी दो" still means WATER GIVE.
 - "US" in ordinary typed text now spells U-S as the country; lowercase "us" and all-capitals text such as "HELP US" keep the pronoun sign.

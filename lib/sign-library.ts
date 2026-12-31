@@ -41,6 +41,7 @@ export type LibrarySign = {
 export type LibraryCategory = { title: string; signs: LibrarySign[] }
 
 const splitWords = (words: string | undefined) => (words ? words.split(' ') : [])
+const normalizeSearchText = (text: string) => text.normalize('NFC').toLowerCase().normalize('NFC')
 const hindiWords = LEXICON_SOURCE as Record<string, string>
 const englishWords = SYNONYMS as Record<string, string>
 
@@ -76,10 +77,10 @@ export const WORD_SIGN_COUNT = WORD_SIGNS.length
 
 /** Categories holding only the signs that match an English or Hindi word, a label or part of one. */
 export function searchSigns(query: string): LibraryCategory[] {
-  const needle = query.trim().toLowerCase().replaceAll('_', ' ')
+  const needle = normalizeSearchText(query.trim()).replaceAll('_', ' ')
   if (!needle) return [...SIGN_LIBRARY]
   const matches = (sign: LibrarySign) =>
-    [sign.label.toLowerCase(), ...sign.english, ...sign.hindi].some((word) => word.includes(needle))
+    [sign.label, ...sign.english, ...sign.hindi].some((word) => normalizeSearchText(word).includes(needle))
   return SIGN_LIBRARY.map(({ title, signs }) => ({
     title,
     signs: title.toLowerCase().includes(needle) ? signs : signs.filter(matches),

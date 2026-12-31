@@ -20,6 +20,11 @@ test('signs are found by label, synonym, Hindi word and group', () => {
   assert.deepEqual(found('zzz'), [])
 })
 
+test('signs are found by canonically equivalent Hindi spellings', () => {
+  assert.deepEqual(found('\u095Eोन'), ['word:PHONE'])
+  assert.deepEqual(found('\u092B\u093Cोन'), ['word:PHONE'])
+})
+
 test('a shared link round-trips its message', () => {
   const link = share.shareUrl('क्या हाल है? 50% & more', 'https://example.com/signs?mode=sign#top')
   assert.ok(link.startsWith('https://example.com/?text='))
